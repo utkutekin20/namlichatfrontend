@@ -22,9 +22,9 @@ function AdminPanel() {
     const fetchData = async () => {
       try {
         const [chatsRes, uyelerRes, aysiadRes] = await Promise.all([
-          fetch('http://localhost:3000/api/admin/chats'),
-          fetch('http://localhost:3000/api/admin/yeni-uyeler'),
-          fetch('http://localhost:3000/api/aysiad-info')
+          fetch('https://namlichatbackend.onrender.com/api/admin/chats'),
+          fetch('https://namlichatbackend.onrender.com/api/admin/yeni-uyeler'),
+          fetch('https://namlichatbackend.onrender.com/api/aysiad-info')
         ]);
 
         const [chatsData, uyelerData, aysiadDataRes] = await Promise.all([
@@ -58,14 +58,14 @@ function AdminPanel() {
   const handleUpdateAysiadData = async () => {
     setScrapeLoading(true);
     try {
-      const response = await fetch('http://localhost:3000/api/admin/update-aysiad-data', {
+      const response = await fetch('https://namlichatbackend.onrender.com/api/admin/update-aysiad-data', {
         method: 'POST'
       });
       const result = await response.json();
       
       if (result.success) {
         showNotification('Namlı Turizm bilgileri başarıyla güncellendi!', 'success');
-        const aysiadResponse = await fetch('http://localhost:3000/api/aysiad-info');
+        const aysiadResponse = await fetch('https://namlichatbackend.onrender.com/api/aysiad-info');
         const aysiadData = await aysiadResponse.json();
         setAysiadData(aysiadData.data || []);
       } else {

@@ -43,7 +43,7 @@ const ChatWidget = () => {
 
   const API_BASE = (import.meta.env && import.meta.env.VITE_API_BASE_URL) ||
                    (typeof window !== 'undefined' && window.__AYS_API_BASE) ||
-                   'http://localhost:3000';
+                   'https://namlichatbackend.onrender.com';
 
   const renderHtml = (text) => {
     const linked = autoLinkUrls(text);
